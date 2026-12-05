@@ -2,6 +2,26 @@
 // Projects, character profiles, relationships, storylines, scenes, who-knows-what, world, rules.
 // Active entries are assembled into one block and injected into the prompt.
 
+// --- diagnostic toast: proves the script was actually loaded (safe to remove later) ---
+try {
+    const t = document.createElement('div');
+    t.textContent = 'Story Bible: скрипт загружен ✓';
+    t.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:90px;z-index:99999;padding:8px 14px;border-radius:12px;background:#3b1727;color:#f1b4a6;border:1px solid #7a3a4c;font:14px Georgia,serif;';
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 5000);
+} catch { /* ignore */ }
+
+// Load our stylesheet from this module's own folder, so it works even if ST skips manifest "css".
+try {
+    if (!document.getElementById('sb-css')) {
+        const l = document.createElement('link');
+        l.id = 'sb-css';
+        l.rel = 'stylesheet';
+        l.href = new URL('./style.css', import.meta.url).href + '?v=' + Date.now();
+        document.head.appendChild(l);
+    }
+} catch { /* ignore */ }
+
 // Uses only the official SillyTavern.getContext() API, so it survives internal changes.
 const getContext = () => globalThis.SillyTavern.getContext();
 const saveSettingsDebounced = () => { try { getContext().saveSettingsDebounced(); } catch (e) { console.warn('[Story Bible] save failed', e); } };
@@ -373,8 +393,8 @@ function changed() {
     saveTimer = setTimeout(() => { updatePrompt(); refreshCounts(); }, 250);
 }
 
-function openPhone() { root.classList.add('open'); ui.view = 'home'; ui.open = null; render(); }
-function closePhone() { root.classList.remove('open'); updatePrompt(); }
+function openPhone() { root.classList.add('open'); root.style.display = 'flex'; ui.view = 'home'; ui.open = null; render(); }
+function closePhone() { root.classList.remove('open'); root.style.display = 'none'; updatePrompt(); }
 
 function download(name, data) {
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
@@ -515,6 +535,7 @@ function initFab() {
     fab = document.createElement('div');
     fab.id = 'sb_fab';
     fab.title = 'Story Bible';
+    fab.style.cssText = 'position:fixed;right:12px;bottom:130px;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#3b1727;color:#f1b4a6;border:1px solid #7a3a4c;z-index:4000;cursor:pointer;touch-action:none;font-size:17px;';
     fab.innerHTML = '<i class="fa-solid fa-book-open"></i>';
     document.body.appendChild(fab);
     placeFab();
@@ -547,6 +568,7 @@ function initFab() {
 function initRoot() {
     root = document.createElement('div');
     root.id = 'sb_root';
+    root.style.cssText = 'position:fixed;inset:0;z-index:30000;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);';
     root.innerHTML = '<div class="sb-phone"><div class="sb-screen"></div></div>';
     document.body.appendChild(root);
     root.addEventListener('click', (ev) => { if (ev.target === root) closePhone(); else onClick(ev); });
