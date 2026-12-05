@@ -2,14 +2,16 @@
 // Projects, character profiles, relationships, storylines, scenes, who-knows-what, world, rules.
 // Active entries are assembled into one block and injected into the prompt.
 
-// --- diagnostic toast: proves the script was actually loaded (safe to remove later) ---
+// --- diagnostic banner: proves the script was actually loaded (tap it to dismiss; remove later) ---
 try {
     const t = document.createElement('div');
-    t.textContent = 'Story Bible: скрипт загружен ✓';
-    t.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:90px;z-index:99999;padding:8px 14px;border-radius:12px;background:#3b1727;color:#f1b4a6;border:1px solid #7a3a4c;font:14px Georgia,serif;';
-    document.body.appendChild(t);
-    setTimeout(() => t.remove(), 5000);
+    t.textContent = 'Story Bible v0.3.0: скрипт загружен ✓ (нажми, чтобы убрать)';
+    t.style.cssText = 'position:fixed;left:8px;right:8px;top:8px;z-index:99999;padding:12px 14px;border-radius:12px;background:#3b1727;color:#f1b4a6;border:1px solid #7a3a4c;font:15px Georgia,serif;';
+    t.onclick = () => t.remove();
+    (document.body || document.documentElement).appendChild(t);
+    setTimeout(() => t.remove(), 60000);
 } catch { /* ignore */ }
+console.log('[Story Bible] v0.3.0 script executing');
 
 // Load our stylesheet from this module's own folder, so it works even if ST skips manifest "css".
 try {
