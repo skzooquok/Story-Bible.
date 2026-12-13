@@ -1,0 +1,11 @@
+{
+    "display_name": "Story Bible",
+    "loading_order": 20,
+    "requires": [],
+    "optional": [],
+    "js": "story-bible-v11.js",
+    "css": "sb-style-v11.css",
+    "author": "hartie muscat",
+    "version": "0.11.0",
+    "homePage": ""
+}
